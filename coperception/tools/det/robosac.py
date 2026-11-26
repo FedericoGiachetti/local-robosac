@@ -1,11 +1,18 @@
+import os
+
+import torch
+# On MIG slices PyTorch 1.13.1 reports zero GPUs and nn.DataParallel fails; restore the real device count
+if "MIG-" in os.environ.get("CUDA_VISIBLE_DEVICES", "") and torch.cuda.is_available():
+    _n_gpu = torch._C._cuda_getDeviceCount()
+    torch.cuda.device_count = lambda: _n_gpu
+    
 import argparse
 from itertools import count
-import os
 from copy import deepcopy
 
 import seaborn as sns
 import torch.optim as optim
-from torch.utils.data import DataLoader
+from torch.utils.data import DataLoader, Subset
 
 from coperception.datasets import V2XSimDet
 from coperception.configs import Config, ConfigGlobal
@@ -279,8 +286,20 @@ def main(args):
         kd_flag=args.kd_flag,
         no_cross_road=args.no_cross_road,
     )
+    keep_idx = []
+    selected_per_scene = {}
+    for k, scene_id in enumerate(validation_dataset.seq_scenes[0]):
+        scene_id = int(scene_id)
+        if scene_id not in args.scene_id:
+            continue
+        selected_count = selected_per_scene.get(scene_id, 0)
+        if args.max_frames is not None and selected_count >= args.max_frames:
+            continue
+        keep_idx.append(k)
+        selected_per_scene[scene_id] = selected_count + 1
+    frame_count = len(keep_idx)
     validation_data_loader = DataLoader(
-        validation_dataset, batch_size=1, shuffle=False, num_workers=num_workers
+        Subset(validation_dataset, keep_idx), batch_size=1, shuffle=False, num_workers=num_workers
     )
     print("Validation dataset size:", len(validation_dataset))
 
@@ -435,7 +454,6 @@ def main(args):
 
 
     # NOTE: ONLY SUPPORT SINGLE SCENE BY NOW
-    frame_count = 100
     # array for robosac total steps
     steps = np.zeros(frame_count)
     # array for ego prediction count
@@ -489,7 +507,11 @@ def main(args):
     fix_attackers_generated = False
     fix_attackers_collab_agent_list = []
     fix_attackers_total_step = 0
-    
+
+    print_and_write_log("Seed: {}".format(args.seed))
+    print_and_write_log("Selected {} frames from scenes {}".format(frame_count, args.scene_id))
+    attacker_rng = random.Random(args.seed + 1)
+    setup_seed(args.seed)
     for cnt, sample in enumerate(tqdm(validation_data_loader)):
 
         t = time.time()
@@ -659,11 +681,11 @@ def main(args):
                 
                 # Generate random attackers and keep them always attacking in the scene
                 if fix_attackers_generated == False:
-                    attacker_list = random.sample(all_agent_list, k=args.number_of_attackers)
+                    attacker_list = attacker_rng.sample(all_agent_list, k=args.number_of_attackers)
                     fix_attackers_generated = True
 
             else:
-                attacker_list = random.sample(all_agent_list, k=args.number_of_attackers)
+                attacker_list = attacker_rng.sample(all_agent_list, k=args.number_of_attackers)
             data['attacker_list'] = attacker_list
             data['eps'] = args.eps
             data['no_fuse'] = False
@@ -1223,7 +1245,9 @@ if __name__ == "__main__":
     parser.add_argument('--adv_iter', type=int, default=15, help='adv iterations of computing perturbation')
 
     # Scene and frame settings
-    parser.add_argument('--scene_id', type=list, default=[8], help='target evaluation scene') #Scene 8, 96, 97 has 6 agents.
+    parser.add_argument('--scene_id', nargs='+', type=int, default=[8], help='target evaluation scene') #Scene 8, 96, 97 has 6 agents.
+    parser.add_argument('--max_frames', type=int, default=None, help='maximum number of frames per selected scene')
+    parser.add_argument('--seed', type=int, default=0, help='random seed')
     parser.add_argument('--sample_id', type=int, default=None, help='target evaluation sample')
     
     # Among Us modes and parameters

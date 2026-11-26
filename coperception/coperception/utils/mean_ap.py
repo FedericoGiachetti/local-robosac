@@ -1,6 +1,11 @@
 from multiprocessing import Pool
 import numpy as np
-from mmcv.utils import print_log
+try:
+    from mmcv.utils import print_log
+except ImportError:  # mmcv is only used to print the AP table
+    def print_log(msg, logger=None):
+        print(msg)
+
 from terminaltables import AsciiTable
 from coperception.utils.postprocess import *
 

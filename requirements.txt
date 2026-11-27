@@ -1,0 +1,13 @@
+# CPU dependencies of local_robosac: synthetic tests, figures and tables from the committed CSV files, and
+# analyses of saved predictions (README: Quick start; Full pipeline, steps 5-6). No GPU, dataset or nuscenes-devkit.
+# Python 3.9-3.11: Python 3.12+ is not supported (the authors' tools/det/box_matching.py imports the removed module imp).
+# Verified:
+#   Python 3.9.6   numpy 1.23.5, scipy 1.10.1, shapely 2.0.7, matplotlib 3.7.5, torch 1.13.1 (the versions of
+#                  requirements-gpu.txt, the experiment environment; regenerated figures are pixel-identical to results/figures)
+#   Python 3.11.13 numpy 2.4.6, scipy 1.17.1, shapely 2.2.0, matplotlib 3.11.2, torch 2.15.0 (CPU build)
+# The lower bounds are the oldest verified versions. The Full pipeline of the README uses requirements-gpu.txt.
+numpy>=1.23.5
+scipy>=1.10.1
+shapely>=2.0.7
+matplotlib>=3.7.5
+torch>=1.13.1

@@ -1,2 +1,13 @@
 *.pyc
+__pycache__/
 *.pth
+.DS_Store
+# data, checkpoints and run directories are never committed
+coperception/ckpt/
+V2X-Sim-det*/
+*.npz
+# drafts of the report and poster in the repository root are never committed (PDFs in docs/ and results/ are)
+/*.pdf
+*.pptx
+# editor swap files
+*.swp

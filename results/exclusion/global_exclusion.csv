@@ -1,0 +1,9 @@
+sampling,scope,cases,accepted_healthy,accepted_attacker,none_accepted
+distinct_N10,8,738,447,291,0
+distinct_N10,96,760,453,307,0
+distinct_N10,97,794,359,153,282
+distinct_N10,pooled,2292,1259,751,282
+paper_N7,8,738,439,291,8
+paper_N7,96,760,444,307,9
+paper_N7,97,794,340,144,310
+paper_N7,pooled,2292,1223,742,327

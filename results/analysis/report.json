@@ -1,0 +1,47 @@
+{
+  "schema": "attack-analysis-v1",
+  "verified_inputs": {
+    "manifest_sha256": "8484d154b7c7c7fd823a25436aa98d8ee3735cf451107df7cd46baf63803b046",
+    "checkpoint_sha256": "d2b1b70079655f81c3e5f5ea7c8c166963a56ff294ea8d0a1326e38328928d59",
+    "code_sha256": "8c91243c0ffa0595df16bac2553aa9034c707b76f4e9070c35587a0319f07d7c",
+    "config_sha256": "2f53263fc5e15847d4afcb05a016452d1114514f5ce1124075b08f85b52cd16f",
+    "shared_run": "converted/clean",
+    "case_runs": [
+      "converted/attack/run_0-49",
+      "converted/attack/run_50-99"
+    ],
+    "shared_code_sha256": null,
+    "regression": {
+      "passed": true,
+      "original_ap": {
+        "ego_only": [
+          0.6408618688583374,
+          0.619891881942749
+        ],
+        "clean_all": [
+          0.8179975152015686,
+          0.7959489822387695
+        ]
+      },
+      "expected": {
+        "ego_only": [
+          0.6409,
+          0.6199
+        ],
+        "clean_all": [
+          0.818,
+          0.796
+        ]
+      },
+      "tolerance": 0.0001,
+      "frames": 100
+    },
+    "sequence_sha256": "76d60c00ec80bddb52562867d37472656dafa4d924f10d243cd99a50dc1985db"
+  },
+  "partial": false,
+  "frames": 300,
+  "cases": 2292,
+  "manifest_sha256": "8484d154b7c7c7fd823a25436aa98d8ee3735cf451107df7cd46baf63803b046",
+  "contrasts_sha256": "6bb04dbfc963394b9d29e5911dad9b6405204f6af2c122a340f7713aa49b465d",
+  "seconds": 115.31488407900179
+}

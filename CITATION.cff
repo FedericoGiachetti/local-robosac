@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below."
+title: "Local ROBOSAC: Leave-One-Out Consensus Against Localized Attacks in Multi-Agent Perception"
+type: software
+authors:
+  - given-names: Federico
+    family-names: Giachetti
+    website: "https://github.com/FedericoGiachetti"
+  - given-names: Marco
+    family-names: Frova
+    website: "https://github.com/marcofrova"
+  - given-names: Piergiorgio
+    family-names: Zannella
+    website: "https://github.com/erzanna"
+repository-code: "https://github.com/FedericoGiachetti/local-robosac"
+license: MIT
+date-released: 2026-12-05
+abstract: >-
+  Leave-one-out multi-sample consensus for collaborative 3D detection under spatially targeted attacks.
+  Project of the course Deep Learning for Computer Vision (20600), Bocconi University.
+keywords:
+  - collaborative perception
+  - adversarial robustness
+  - 3D object detection
+  - V2X-Sim

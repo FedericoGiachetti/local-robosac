@@ -1,0 +1,6 @@
+selector,whole,target,outside
+Global ROBOSAC,60.8,51.6,57.7
+"Local, G=1",71.9,67.3,68.3
+"Local, G=4",70.5,67.3,67.5
+"Local, G=16",68.3,72.3,64.6
+"Local, G=64",67.3,75.0,63.2

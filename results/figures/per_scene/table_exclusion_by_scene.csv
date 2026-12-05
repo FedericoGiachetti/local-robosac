@@ -1,0 +1,29 @@
+scene,method,decisions,target_regions,attacker_absent,healthy_triple_accepted,ego_only_fallback,excluded_hypothesis
+8,Global (distinct_N10),738,,60.6,60.6,0.0,
+8,Global (paper_N7),738,,60.6,59.5,1.1,
+8,Local G=1,738,738,81.2,,,76.6
+8,Local G=4,738,1631,74.6,,,71.2
+8,Local G=16,738,3093,79.2,,,72.6
+8,Local G=64,738,7333,74.1,,,61.8
+8,"Local, mean over G",,,77.2,,,70.5
+96,Global (distinct_N10),760,,59.6,59.6,0.0,
+96,Global (paper_N7),760,,59.6,58.4,1.2,
+96,Local G=1,760,760,78.2,,,70.1
+96,Local G=4,760,1688,80.2,,,74.7
+96,Local G=16,760,3177,78.1,,,69.8
+96,Local G=64,760,7440,72.9,,,58.3
+96,"Local, mean over G",,,77.3,,,68.2
+97,Global (distinct_N10),794,,80.7,45.2,35.5,
+97,Global (paper_N7),794,,81.9,42.8,39.0,
+97,Local G=1,794,794,78.1,,,71.2
+97,Local G=4,794,1757,78.1,,,72.2
+97,Local G=16,794,3272,78.0,,,70.5
+97,Local G=64,794,7875,75.4,,,61.3
+97,"Local, mean over G",,,77.4,,,68.8
+pooled,Global (distinct_N10),2292,,67.2,54.9,12.3,
+pooled,Global (paper_N7),2292,,67.6,53.4,14.3,
+pooled,Local G=1,2292,2292,79.1,,,72.6
+pooled,Local G=4,2292,5076,77.7,,,72.7
+pooled,Local G=16,2292,9542,78.4,,,70.9
+pooled,Local G=64,2292,22648,74.1,,,60.5
+pooled,"Local, mean over G",,,77.3,,,69.2
